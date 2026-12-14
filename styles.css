@@ -1,5 +1,5 @@
-:root{--bg:#fbf8f2;--fg:#2e2a26;--muted:#6b645c;--green:#3f7d3a;--card:#fff;--line:#e6dfd3}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#f1ece4;--muted:#b3aa9d;--green:#7bbf74;--card:#26231f;--line:#3a352f}}
+:root{--panel:rgba(251,248,242,.86);--bg:#fbf8f2;--fg:#2e2a26;--muted:#6b645c;--green:#3f7d3a;--card:#fff;--line:#e6dfd3}
+@media (prefers-color-scheme:dark){:root{--panel:rgba(28,26,23,.88);--bg:#1c1a17;--fg:#f1ece4;--muted:#b3aa9d;--green:#7bbf74;--card:#26231f;--line:#3a352f}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
@@ -35,3 +35,23 @@ th{background:var(--green);color:#fff}
 .docs a:hover{border-color:var(--green)}
 footer{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.9rem}
 @media (max-width:760px){.hero,.two,.three{grid-template-columns:1fr}}
+
+/* Fondo de pantalla: imagen de marca fija */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("assets/img/fondo.jpg") center/cover no-repeat;opacity:.4;filter:blur(1.5px)}
+@media (prefers-color-scheme:dark){body::before{opacity:.12}}
+section{background:var(--panel);padding-left:1.5rem;padding-right:1.5rem}
+section.hero{background:rgba(251,248,242,.78)}
+@media (prefers-color-scheme:dark){section.hero{background:rgba(28,26,23,.6)}}
+main{padding:0}
+/* Logo en la esquina */
+.top{background:var(--panel);backdrop-filter:blur(6px)}
+.brand img{height:64px;width:auto;border-radius:10px;background:#fff;padding:2px 6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav-cta{background:var(--green);color:#fff!important;padding:.2rem .8rem;border-radius:999px}
+/* Contacto */
+.contact{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.25rem}
+.contact a{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.25rem;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;overflow-wrap:anywhere}
+.contact a:hover{border-color:var(--green)}
+.contact .ico{font-size:1.8rem}
+footer{background:var(--panel)}
+footer a{color:var(--green)}
+@media (max-width:760px){.contact{grid-template-columns:1fr}.brand img{height:48px}}

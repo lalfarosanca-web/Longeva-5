@@ -10,24 +10,35 @@
 <meta property="og:image" content="assets/img/caja-diaria.jpg">
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="stylesheet" href="styles.css?v=1.2">
+<!--Font aweson-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
 </head>
 <body>
 
 <header class="top">  
   <nav>
-    <a href="#video">Vídeo</a>
-    <a href="#producto">Producto</a>
-    <a href="#planta">Planta</a>
-    <a href="#logistica">Logística</a>
-    <a href="#marketing">Marketing</a>
-    <a href="#equipo">Equipo</a>
-    <a href="#documentos">Documentos</a>
-    <a href="#contacto" class="nav-cta">Contacto</a>
+    <input type="checkbox" name="ckbox" id="ckbox">
+    <label for="ckbox" class="hamburguesa">
+      <i class="fa fa-bars" aria-hidden="true"> Menú</i>
+    </label>
+    <!--Metemos enlaces dentro de ul-->
+    <ul class="menu">
+      <li><a href="#video" class="fa fa-video-camera"> Vídeo</a></li>
+      <li><a href="#producto" class="fa fa-tags"> Producto</a></li>
+      <li><a href="#planta" class="fa fa-industry"> Planta</a></li>
+      <li><a href="#logistica" class="fa fa-truck"> Logística</a></li>
+      <li><a href="#marketing" class="fa fa-bullhorn"> Marketing</a></li>
+      <li><a href="#equipo" class="fa fa-handshake-o"> Equipo</a></li>
+      <li><a href="#documentos" class="fa fa-file-word-o"> Documentos</a></li>
+      <li><a href="#contacto" class="nav-cta fa fa-envelope-open"> Contacto</a></li>        
+    </ul>
+    
   </nav>
 </header>
 
 <main>
-  <section id="inicio" class="hero">
+  <section id="inicio" class="hero longeva-hero-clip">
     <div class="hero-text">
       <p class="eyebrow">Crononutrición mediterránea concentrada</p>
       <h1>Tu nutrición diaria completa, en 5 dosis de comida real.</h1>

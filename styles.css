@@ -22,9 +22,14 @@ body{
     font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     background:var(--bg);
     color:var(--fg)}
-img,video{max-width:100%;height:auto;display:block;border-radius:12px}
-img{
+img,video{max-width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
     box-shadow: 10px 10px 15px var(--green);
+  }
+img{
+    
     transition: transform 0.8s ease;    
 }
 
@@ -142,6 +147,36 @@ figure.wide{
     align-items: center;
 }
 figcaption{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+
+.planta{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+figure.wideExterior {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    width: 70%;
+}
+
+figure.wideExterior img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+figure.wideExterior figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    color: #777;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.5;
+}
+
+
 .table-wrap{
     overflow-x:auto;    
 }
@@ -300,6 +335,17 @@ footer a{color:var(--green)}
         clip-path: ellipse(150% 96% at 50% 4%);
         -webkit-clip-path: ellipse(145% 96% at 50% 4%);
         height: 750px;
+    }
+
+    figure.wideExterior {
+        width: 100%;
+    }
+
+    .verplan{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
     }
     
 }

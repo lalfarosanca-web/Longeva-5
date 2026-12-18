@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Nutricional | LONGEVA 5</title>
+    <link rel="stylesheet" href="stylesFormulario.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-badge">LONGEVA 5</div>
+            <h1>Descubre tu plan ideal</h1>
+            <p class="subtitle">Tu nutrición diaria completa, en 5 dosis de comida real.</p>
+        </header>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">Paso 1 de 4</span>
+        </div>
+
+        <form id="longevaForm" class="survey-card" novalidate>
+            <!-- PASO 1: Perfil y Objetivos -->
+            <section class="step active" data-step="1">
+                <h2>Bloque 1: Perfil y Objetivos</h2>
+
+                <div class="question-group">
+                    <label class="question-label">1. ¿Cuál es tu rango de edad actual? *</label>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="edad" value="18-30" required>
+                            <span class="option-content">
+                                <strong>18 – 30 años</strong>
+                                <small>Gama Jóvenes Activos y Deportistas</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="edad" value="31-50">
+                            <span class="option-content">
+                                <strong>31 – 50 años</strong>
+                                <small>Gama Adultos Profesionales</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="edad" value="51-65">
+                            <span class="option-content">
+                                <strong>51 – 65 años</strong>
+                                <small>Gama Madurez y Prevención</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="edad" value="65+">
+                            <span class="option-content">
+                                <strong>Más de 65 años</strong>
+                                <small>Gama Senior y Longevidad</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <label class="question-label">2. ¿Cuál es tu principal objetivo al mejorar tu alimentación? <span class="hint">(Máximo 2 opciones)</span></label>
+                    <div class="options-list" id="objetivosList">
+                        <label class="option-card">
+                            <input type="checkbox" name="objetivos" value="Energía sostenida y rendimiento cognitivo">
+                            <span class="option-content">Energía sostenida y rendimiento cognitivo (sin bajones ni picos de glucosa)</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="objetivos" value="Control del colesterol LDL y cuidado cardiovascular">
+                            <span class="option-content">Control del colesterol LDL y cuidado cardiovascular</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="objetivos" value="Regulación de la tensión arterial e hidratación celular">
+                            <span class="option-content">Regulación de la tensión arterial e hidratación celular</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="objetivos" value="Ganancia o mantenimiento de masa muscular y saciedad">
+                            <span class="option-content">Ganancia o mantenimiento de masa muscular y saciedad</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="objetivos" value="Digestión fácil, salud ósea y longevidad activa">
+                            <span class="option-content">Digestión fácil, salud ósea y longevidad activa</span>
+                        </label>
+                    </div>
+                    <p class="error-msg" id="objetivosError"></p>
+                </div>
+
+                <div class="nav-buttons">
+                    <span></span>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(1)">Siguiente →</button>
+                </div>
+            </section>
+
+            <!-- PASO 2: Preferencias de Comida y Perfiles de Sabor -->
+            <section class="step" data-step="2">
+                <h2>Bloque 2: Preferencias de Comida y Sabor</h2>
+
+                <div class="question-group">
+                    <label class="question-label">3. Para la Comida principal (14:00h), ¿qué perfil de sabor prefieres? *</label>
+                    <div class="options-list">
+                        <label class="option-card">
+                            <input type="radio" name="comida" value="Perfil Tierra" required>
+                            <span class="option-content">
+                                <strong>Perfil Tierra</strong>
+                                <small>Ternera de pasto con hígado liofilizado, setas UV, natto y AOVE + garbanzo/quinoa crujiente.</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="comida" value="Perfil Mar">
+                            <span class="option-content">
+                                <strong>Perfil Mar</strong>
+                                <small>Caballa o merluza con microalga EPA/DHA, setas UV, natto y AOVE + garbanzo/quinoa crujiente.</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="comida" value="Perfil Huerta (Vegetal)">
+                            <span class="option-content">
+                                <strong>Perfil Huerta (Vegetal)</strong>
+                                <small>Lenteja fermentada y alcachofa con microalga EPA/DHA, setas UV, natto y AOVE.</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="comida" value="Combinación variada">
+                            <span class="option-content">
+                                <strong>Combinación variada</strong>
+                                <small>Prefiero alternar los tres perfiles durante la semana.</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <label class="question-label">4. Para la Cena (21:00h), ¿qué opción reconfortante sin sal te apetece más? *</label>
+                    <div class="options-list">
+                        <label class="option-card">
+                            <input type="radio" name="cena" value="Caldo de huesos de ave" required>
+                            <span class="option-content">
+                                <strong>Caldo de huesos de ave</strong>
+                                <small>Con calabaza y melisa (ideal para reparación nocturna y descanso).</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="cena" value="Fumet de mar">
+                            <span class="option-content">
+                                <strong>Fumet de mar</strong>
+                                <small>Con hinojo (ligero y digestivo).</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="cena" value="Crema de alcachofa y ajo negro">
+                            <span class="option-content">
+                                <strong>Crema de alcachofa y ajo negro</strong>
+                                <small>Con levadura nutricional (opción vegetal rica en complejo B).</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="cena" value="Alternar las tres opciones">
+                            <span class="option-content">
+                                <strong>Alternar las tres opciones</strong>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <label class="question-label">5. En el Desayuno (08:00h) y Media Mañana (11:30h), ¿qué prefieres?</label>
+                    <div class="options-list">
+                        <label class="option-card">
+                            <input type="radio" name="manana" value="Frutales y especiados">
+                            <span class="option-content">Sabores frutales y especiados (arándanos, granada, canela Ceilán, matcha y granola).</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="manana" value="Verdes, cítricos y frescos">
+                            <span class="option-content">Toques verdes, cítricos y frescos (espinaca, brócoli, manzana verde, limón y jengibre).</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="manana" value="Ambos formatos">
+                            <span class="option-content">Me encantan ambos formatos según el momento de la mañana.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <label class="question-label">6. Para la Merienda (17:30h), ¿qué te ayuda más a evitar los antojos?</label>
+                    <div class="options-list">
+                        <label class="option-card">
+                            <input type="radio" name="merienda" value="Texturas cremosas">
+                            <span class="option-content">Texturas cremosas tipo mousse (almendra marcona, algarroba, cacao puro y tahini).</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="merienda" value="Texturas crujientes">
+                            <span class="option-content">Texturas crujientes para masticar (nibs de cacao, sésamo negro y nueces).</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="merienda" value="Combinación bifásica">
+                            <span class="option-content">La combinación de ambas en la misma toma (sistema híbrido bifásico).</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Anterior</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(2)">Siguiente →</button>
+                </div>
+            </section>
+
+            <!-- PASO 3: Hábitos, Alérgenos y Logística -->
+            <section class="step" data-step="3">
+                <h2>Bloque 3: Alérgenos y Logística</h2>
+
+                <div class="question-group">
+                    <label class="question-label">7. ¿Tienes alguna alergia, intolerancia o restricción alimentaria?</label>
+                    <div class="options-list">
+                        <label class="option-card">
+                            <input type="checkbox" name="alergenos" value="Frutos secos">
+                            <span class="option-content">Frutos secos (almendra, nuez, nuez de Brasil, sésamo)</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="alergenos" value="Pescado o moluscos / algas">
+                            <span class="option-content">Pescado o moluscos / algas</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="alergenos" value="Huevo">
+                            <span class="option-content">Huevo (yema campera pasteurizada)</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="alergenos" value="Ninguna" id="ningunaAlergia">
+                            <span class="option-content">Ninguna restricción</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <label class="question-label">8. ¿Cómo prefieres recibir tu caja semanal de LONGEVA 5? *</label>
+                    <div class="options-list">
+                        <label class="option-card">
+                            <input type="radio" name="logistica" value="Entrega refrigerada a domicilio" required>
+                            <span class="option-content">
+                                <strong>Entrega refrigerada a domicilio</strong>
+                                <small>Anillo 1 Madrid eléctrico o envío frío urgente 24h peninsular.</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="logistica" value="Punto Inteligente B2B2C">
+                            <span class="option-content">
+                                <strong>Recogida gratuita en Punto Inteligente B2B2C</strong>
+                                <small>Clínica preventiva o estudio boutique fitness asociado.</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <label class="question-label">9. ¿Qué tipo de plan te interesa probar? *</label>
+                    <div class="options-list">
+                        <label class="option-card">
+                            <input type="radio" name="plan" value="Semana de prueba (89 €)" required>
+                            <span class="option-content">
+                                <strong>Semana de prueba (89 €)</strong>
+                                <small>Incluye kit de bienvenida con vaso térmico mezclador.</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="plan" value="Suscripción semanal estándar (119 € – 125 €/semana)">
+                            <span class="option-content">
+                                <strong>Suscripción semanal estándar (119 € – 125 €/semana)</strong>
+                                <small>Para despreocuparme de cocinar de lunes a viernes.</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(3)">← Anterior</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(3)">Siguiente →</button>
+                </div>
+            </section>
+
+            <!-- PASO 4: Cierre y Captación -->
+            <section class="step" data-step="4">
+                <h2>Bloque 4: Recibe tu recomendación</h2>
+                <p class="step-desc">Déjanos tu correo electrónico para enviarte tu plan personalizado de LONGEVA 5 y un código de acceso preferente.</p>
+
+                <div class="question-group">
+                    <label for="email" class="question-label">Correo electrónico *</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" class="text-input" required>
+                    <p class="error-msg" id="emailError"></p>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(4)">← Anterior</button>
+                    <button type="button" class="btn btn-primary" onclick="descargarPlanDocx()">
+                            Descargar mi plan en Word (.docx)
+                    </button>
+                    <button type="submit" class="btn btn-accent">Ver mi plan LONGEVA 5 recomendado</button>
+                </div>
+            </section>
+
+            <!-- RESULTADO FINAL -->
+            <section class="step" id="resultStep">
+                <div class="result-badge">Recomendación personalizada</div>
+                <h2 id="resultTitle">Tu Gama LONGEVA 5</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">Calorías / Día</span>
+                        <strong class="metric-value" id="resultKcal">—</strong>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Proteína Diaria</span>
+                        <strong class="metric-value" id="resultProtein">—</strong>
+                    </div>
+                </div>
+                <div class="result-details" id="resultDetails"></div>
+                <p class="confirmation-note">Hemos enviado este resumen a <strong id="confirmedEmail"></strong>.</p>
+                <div class="nav-buttons center">
+                    <button type="button" class="btn btn-secondary" onclick="location.reload()">Hacer el test de nuevo</button>
+                </div>
+            </section>
+        </form>
+
+        <footer class="footer">
+            <p>© 2026 LONGEVA 5 NUTRICIÓN, S.L. • Crononutrición mediterránea Km 0</p>
+        </footer>
+    </div>
+
+    
+
+    <script>
+        const ageData = {
+            "18-30": {
+                gama: "Gama 1: Jóvenes Activos y Deportistas (18–30 años)",
+                kcal: "2.100 – 2.400 kcal",
+                protein: "110 – 130 g",
+                focus: "Máxima densidad energética, reposición de glucógeno lento, hierro, magnesio y complejo B."
+            },
+            "31-50": {
+                gama: "Gama 2: Adultos Profesionales (31–50 años)",
+                kcal: "1.750 – 1.950 kcal",
+                protein: "95 – 110 g",
+                focus: "Control de estrés e insulina, alta fibra saciante, vitamina D, omega-3 y antioxidantes celulares."
+            },
+            "51-65": {
+                gama: "Gama 3: Madurez y Prevención (51–65 años)",
+                kcal: "1.600 – 1.800 kcal",
+                protein: "100 – 115 g",
+                focus: "Fitoesteroles para el colesterol, potasio para la tensión, calcio, vitamina K2 y colágeno."
+            },
+            "65+": {
+                gama: "Gama 4: Senior y Longevidad (+65 años)",
+                kcal: "1.500 – 1.700 kcal",
+                protein: "105 – 120 g",
+                focus: "Prevención de sarcopenia (alta leucina), vitamina B12 biodisponible, zinc, hidratación y digestión fácil."
+            }
+        };
+
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateProgress() {
+            const fill = document.getElementById('progressFill');
+            const text = document.getElementById('progressText');
+            const percent = (currentStep / totalSteps) * 100;
+            fill.style.width = percent + '%';
+            text.textContent = `Paso ${currentStep} de ${totalSteps}`;
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            const target = document.querySelector(`.step[data-step="${step}"]`);
+            if (target) target.classList.add('active');
+            currentStep = step;
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateStep(step) {
+            if (step === 1) {
+                const edad = document.querySelector('input[name="edad"]:checked');
+                if (!edad) {
+                    alert('Por favor, selecciona tu rango de edad.');
+                    return false;
+                }
+            }
+            if (step === 2) {
+                const comida = document.querySelector('input[name="comida"]:checked');
+                const cena = document.querySelector('input[name="cena"]:checked');
+                if (!comida || !cena) {
+                    alert('Por favor, selecciona tus preferencias de comida y cena.');
+                    return false;
+                }
+            }
+            if (step === 3) {
+                const logistica = document.querySelector('input[name="logistica"]:checked');
+                const plan = document.querySelector('input[name="plan"]:checked');
+                if (!logistica || !plan) {
+                    alert('Por favor, selecciona tu método de entrega y tipo de plan.');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function nextStep(step) {
+            if (validateStep(step)) {
+                showStep(step + 1);
+            }
+        }
+
+        function prevStep(step) {
+            showStep(step - 1);
+        }
+
+        // Límite de máximo 2 objetivos
+        const objCheckboxes = document.querySelectorAll('input[name="objetivos"]');
+        const objError = document.getElementById('objetivosError');
+        objCheckboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const checked = document.querySelectorAll('input[name="objetivos"]:checked');
+                if (checked.length > 2) {
+                    cb.checked = false;
+                    objError.textContent = 'Puedes seleccionar un máximo de 2 objetivos.';
+                } else {
+                    objError.textContent = '';
+                }
+            });
+        });
+
+        // Lógica exclusiva para "Ninguna restricción" en alérgenos
+        const ningunaCb = document.getElementById('ningunaAlergia');
+        const alergenoCbs = document.querySelectorAll('input[name="alergenos"]');
+        alergenoCbs.forEach(cb => {
+            cb.addEventListener('change', () => {
+                if (cb === ningunaCb && cb.checked) {
+                    alergenoCbs.forEach(other => {
+                        if (other !== ningunaCb) other.checked = false;
+                    });
+                } else if (cb !== ningunaCb && cb.checked) {
+                    ningunaCb.checked = false;
+                }
+            });
+        });
+
+        // Envío final
+        document.getElementById('longevaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailVal = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(emailVal)) {
+                emailError.textContent = 'Por favor, introduce un correo electrónico válido.';
+                return;
+            }
+            emailError.textContent = '';
+
+            const edadVal = document.querySelector('input[name="edad"]:checked').value;
+            const comidaVal = document.querySelector('input[name="comida"]:checked').value;
+            const cenaVal = document.querySelector('input[name="cena"]:checked').value;
+            const logisticaVal = document.querySelector('input[name="logistica"]:checked').value;
+            const planVal = document.querySelector('input[name="plan"]:checked').value;
+
+            const data = ageData[edadVal];
+            document.getElementById('resultTitle').textContent = data.gama;
+            document.getElementById('resultKcal').textContent = data.kcal;
+            document.getElementById('resultProtein').textContent = data.protein;
+            document.getElementById('confirmedEmail').textContent = emailVal;
+
+            document.getElementById('resultDetails').innerHTML = `
+                <p><strong>Enfoque metabólico:</strong> ${data.focus}</p>
+                <p><strong>Comida (14:00h):</strong> ${comidaVal}</p>
+                <p><strong>Cena (21:00h):</strong> ${cenaVal}</p>
+                <p><strong>Entrega:</strong> ${logisticaVal}</p>
+                <p><strong>Plan seleccionado:</strong> ${planVal}</p>
+            `;
+
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('resultStep').classList.add('active');
+            document.querySelector('.progress-wrapper').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        updateProgress();
+    </script>
+
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+    <script>
+        async function descargarPlanDocx() {
+
+            const emailInput = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailVal = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(emailVal)) {
+                emailError.textContent = 'Por favor, introduce un correo electrónico válido.';
+                return;
+            }
+            emailError.textContent = '';
+
+            const edadVal = document.querySelector('input[name="edad"]:checked').value;
+            const comidaVal = document.querySelector('input[name="comida"]:checked').value;
+            const cenaVal = document.querySelector('input[name="cena"]:checked').value;
+            const logisticaVal = document.querySelector('input[name="logistica"]:checked').value;
+            const planVal = document.querySelector('input[name="plan"]:checked').value;
+
+            const data = ageData[edadVal];
+            document.getElementById('resultTitle').textContent = data.gama;
+            document.getElementById('resultKcal').textContent = data.kcal;
+            document.getElementById('resultProtein').textContent = data.protein;
+            document.getElementById('confirmedEmail').textContent = emailVal;
+
+            document.getElementById('resultDetails').innerHTML = `
+                <p><strong>Enfoque metabólico:</strong> ${data.focus}</p>
+                <p><strong>Comida (14:00h):</strong> ${comidaVal}</p>
+                <p><strong>Cena (21:00h):</strong> ${cenaVal}</p>
+                <p><strong>Entrega:</strong> ${logisticaVal}</p>
+                <p><strong>Plan seleccionado:</strong> ${planVal}</p>
+            `;
+            try {
+        const {
+            Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+            WidthType, AlignmentType, BorderStyle, ShadingType, VerticalAlign
+        } = window.docx;
+
+        const gama = (document.getElementById('resultTitle')?.textContent || 'Plan LONGEVA 5').trim();
+        const kcal = (document.getElementById('resultKcal')?.textContent || '—').trim();
+        const protein = (document.getElementById('resultProtein')?.textContent || '—').trim();
+        const email = (document.getElementById('confirmedEmail')?.textContent || '').trim();
+
+        const detalles = Array.from(document.querySelectorAll('#resultDetails p')).map(p => {
+            const strong = p.querySelector('strong');
+            const label = strong ? strong.textContent.replace(':', '').trim() : 'Detalle';
+            const fullText = p.textContent || '';
+            const labelText = strong ? strong.textContent : '';
+            const value = fullText.startsWith(labelText)
+                ? fullText.slice(labelText.length).trim()
+                : fullText.trim();
+            return { label, value: value || '—' };
+        });
+
+        const verdeOscuro = "1F452B";
+        const verdeSuave = "EEF4F0";
+        const verdeBorde = "CBD5CE";
+        const grisTexto = "2D2D2D";
+        const anchoTotal = 9000;
+
+        const noBorders = {
+            top: { style: BorderStyle.NONE, size: 0, color: "auto" },
+            bottom: { style: BorderStyle.NONE, size: 0, color: "auto" },
+            left: { style: BorderStyle.NONE, size: 0, color: "auto" },
+            right: { style: BorderStyle.NONE, size: 0, color: "auto" }
+        };
+
+        const bannerTable = new Table({
+            columnWidths: [anchoTotal],
+            width: { size: anchoTotal, type: WidthType.DXA },
+            rows: [
+                new TableRow({
+                    children: [
+                        new TableCell({
+                            width: { size: anchoTotal, type: WidthType.DXA },
+                            shading: { fill: verdeOscuro, type: ShadingType.CLEAR },
+                            margins: { top: 240, bottom: 240, left: 260, right: 260 },
+                            borders: noBorders,
+                            children: [
+                                new Paragraph({
+                                    spacing: { after: 60 },
+                                    children: [
+                                        new TextRun({
+                                            text: "LONGEVA 5 • TEST NUTRICIONAL",
+                                            bold: true,
+                                            size: 18,
+                                            color: "A8D5B5",
+                                            font: "Calibri"
+                                        })
+                                    ]
+                                }),
+                                new Paragraph({
+                                    spacing: { after: 60 },
+                                    children: [
+                                        new TextRun({
+                                            text: "Tu Recomendación Personalizada",
+                                            bold: true,
+                                            size: 38,
+                                            color: "FFFFFF",
+                                            font: "Calibri"
+                                        })
+                                    ]
+                                }),
+                                new Paragraph({
+                                    children: [
+                                        new TextRun({
+                                            text: `Preparado para: ${email}`,
+                                            italics: true,
+                                            size: 20,
+                                            color: "E2EEE5",
+                                            font: "Calibri"
+                                        })
+                                    ]
+                                })
+                            ]
+                        })
+                    ]
+                })
+            ]
+        });
+
+        const metricasTable = new Table({
+            columnWidths: [4500, 4500],
+            width: { size: anchoTotal, type: WidthType.DXA },
+            rows: [
+                new TableRow({
+                    children: [
+                        new TableCell({
+                            width: { size: 4500, type: WidthType.DXA },
+                            shading: { fill: verdeSuave, type: ShadingType.CLEAR },
+                            margins: { top: 180, bottom: 180, left: 180, right: 180 },
+                            borders: {
+                                top: { style: BorderStyle.SINGLE, size: 6, color: verdeBorde },
+                                bottom: { style: BorderStyle.SINGLE, size: 6, color: verdeBorde },
+                                left: { style: BorderStyle.SINGLE, size: 18, color: verdeOscuro },
+                                right: { style: BorderStyle.SINGLE, size: 6, color: verdeBorde }
+                            },
+                            verticalAlign: VerticalAlign.CENTER,
+                            children: [
+                                new Paragraph({
+                                    alignment: AlignmentType.CENTER,
+                                    spacing: { after: 40 },
+                                    children: [
+                                        new TextRun({ text: "CALORÍAS / DÍA", bold: true, size: 18, color: verdeOscuro, font: "Calibri" })
+                                    ]
+                                }),
+                                new Paragraph({
+                                    alignment: AlignmentType.CENTER,
+                                    children: [
+                                        new TextRun({ text: kcal, bold: true, size: 30, color: grisTexto, font: "Calibri" })
+                                    ]
+                                })
+                            ]
+                        }),
+                        new TableCell({
+                            width: { size: 4500, type: WidthType.DXA },
+                            shading: { fill: verdeSuave, type: ShadingType.CLEAR },
+                            margins: { top: 180, bottom: 180, left: 180, right: 180 },
+                            borders: {
+                                top: { style: BorderStyle.SINGLE, size: 6, color: verdeBorde },
+                                bottom: { style: BorderStyle.SINGLE, size: 6, color: verdeBorde },
+                                left: { style: BorderStyle.SINGLE, size: 6, color: verdeBorde },
+                                right: { style: BorderStyle.SINGLE, size: 6, color: verdeBorde }
+                            },
+                            verticalAlign: VerticalAlign.CENTER,
+                            children: [
+                                new Paragraph({
+                                    alignment: AlignmentType.CENTER,
+                                    spacing: { after: 40 },
+                                    children: [
+                                        new TextRun({ text: "PROTEÍNA DIARIA", bold: true, size: 18, color: verdeOscuro, font: "Calibri" })
+                                    ]
+                                }),
+                                new Paragraph({
+                                    alignment: AlignmentType.CENTER,
+                                    children: [
+                                        new TextRun({ text: protein, bold: true, size: 30, color: grisTexto, font: "Calibri" })
+                                    ]
+                                })
+                            ]
+                        })
+                    ]
+                })
+            ]
+        });
+
+        const detallesRows = detalles.map((item, i) => new TableRow({
+            children: [
+                new TableCell({
+                    width: { size: 3000, type: WidthType.DXA },
+                    shading: { fill: i % 2 === 0 ? "F8FAF8" : "FFFFFF", type: ShadingType.CLEAR },
+                    margins: { top: 120, bottom: 120, left: 160, right: 160 },
+                    borders: {
+                        top: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde },
+                        bottom: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde },
+                        left: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde },
+                        right: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde }
+                    },
+                    children: [
+                        new Paragraph({
+                            children: [new TextRun({ text: item.label, bold: true, size: 20, color: verdeOscuro, font: "Calibri" })]
+                        })
+                    ]
+                }),
+                new TableCell({
+                    width: { size: 6000, type: WidthType.DXA },
+                    shading: { fill: i % 2 === 0 ? "F8FAF8" : "FFFFFF", type: ShadingType.CLEAR },
+                    margins: { top: 120, bottom: 120, left: 160, right: 160 },
+                    borders: {
+                        top: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde },
+                        bottom: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde },
+                        left: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde },
+                        right: { style: BorderStyle.SINGLE, size: 4, color: verdeBorde }
+                    },
+                    children: [
+                        new Paragraph({
+                            children: [new TextRun({ text: item.value, size: 20, color: grisTexto, font: "Calibri" })]
+                        })
+                    ]
+                })
+            ]
+        }));
+
+        const detallesTable = new Table({
+            columnWidths: [3000, 6000],
+            width: { size: anchoTotal, type: WidthType.DXA },
+            rows: detallesRows
+        });
+
+        const doc = new Document({
+            sections: [{
+                properties: {
+                    page: { margin: { top: 900, right: 900, bottom: 900, left: 900 } }
+                },
+                children: [
+                    bannerTable,
+                    new Paragraph({ text: "", spacing: { after: 200 } }),
+                    new Paragraph({
+                        spacing: { after: 140 },
+                        border: { bottom: { color: verdeOscuro, size: 12, space: 4, style: BorderStyle.SINGLE } },
+                        children: [
+                            new TextRun({ text: gama, bold: true, size: 28, color: verdeOscuro, font: "Calibri" })
+                        ]
+                    }),
+                    metricasTable,
+                    new Paragraph({ text: "", spacing: { after: 220 } }),
+                    new Paragraph({
+                        spacing: { after: 100 },
+                        children: [
+                            new TextRun({ text: "Resumen de tu plan", bold: true, size: 24, color: verdeOscuro, font: "Calibri" })
+                        ]
+                    }),
+                    detallesTable,
+                    new Paragraph({
+                        spacing: { before: 320 },
+                        alignment: AlignmentType.CENTER,
+                        children: [
+                            new TextRun({
+                                text: "© 2026 LONGEVA 5 NUTRICIÓN, S.L. • Crononutrición mediterránea Km 0",
+                                size: 16,
+                                color: "6B7280",
+                                font: "Calibri"
+                            })
+                        ]
+                    })
+                ]
+            }]
+        });
+
+        const blob = await Packer.toBlob(doc);
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = 'Plan_LONGEVA_5.docx';
+        document.body.appendChild(enlace);
+        enlace.click();
+        document.body.removeChild(enlace);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+        console.error("Error al generar el .docx:", error);
+        alert("No se pudo generar el archivo Word. Revisa la consola del navegador para más detalles.");
+    }        
+        }
+    </script>
+
+
+
+</body>
+
+</html>
